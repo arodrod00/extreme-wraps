@@ -1,0 +1,360 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Sidebar strip ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--ink);
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.sidebarText {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  padding: var(--space-5) 0;
+}
+
+.sidebarDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ── Main content ── */
+.content {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  padding: var(--space-6) var(--content-pad);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-6);
+  min-height: calc(100vh - var(--nav-h) - 72px);
+}
+
+/* ── Stamp ── */
+.stamp {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--content-pad);
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 2.5px solid var(--red);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  transform: rotate(-14deg);
+  animation: stampIn 0.4s cubic-bezier(0.3, 0, 0.2, 1.4) 0.5s both;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--red);
+  opacity: 0.5;
+}
+
+.stampNum {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stampText {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(-14deg) scale(2.5); }
+  to   { opacity: 1; transform: rotate(-14deg) scale(1); }
+}
+
+/* ── Headline ── */
+.headline {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--space-4);
+  max-width: 620px;
+}
+
+.overprint {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  animation: fadeUp 0.5s ease both;
+}
+
+.overprintLine {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.overprintSlash {
+  color: rgba(26, 26, 26, 0.25);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 12vw, 112px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+
+.title span:first-child {
+  color: var(--ink);
+}
+
+.titleGold {
+  color: var(--gold) !important;
+}
+
+.titleSub {
+  font-size: 0.48em !important;
+  color: rgba(26, 26, 26, 0.55) !important;
+  margin-top: var(--space-2);
+  letter-spacing: 0.02em !important;
+}
+
+.sub {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: rgba(26, 26, 26, 0.55);
+  margin-top: var(--space-5);
+  border-left: 3px solid var(--gold);
+  padding-left: var(--space-4);
+  animation: fadeUp 0.5s 0.2s ease both;
+}
+
+/* ── Buttons ── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: var(--space-6);
+  animation: fadeUp 0.5s 0.3s ease both;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 14px 28px;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-stamp);
+  transition: transform var(--transition), box-shadow var(--transition);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btnPrimary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--gold);
+}
+
+.btnSecondary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 14px 22px;
+  border: 2px solid var(--ink);
+  margin-left: -2px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: background var(--transition), color var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btnSecondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Preview card ── */
+.previewCard {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  align-self: center;
+  width: 240px;
+  border: 2px solid var(--ink);
+  padding: var(--space-5);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  animation: slideIn 0.5s 0.25s ease both;
+  margin-top: 60px;
+}
+
+.previewLabel {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--cream);
+  background: var(--ink);
+  padding: 2px 8px;
+}
+
+.previewImg {
+  width: 100%;
+  height: 160px;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  border: 1px solid rgba(26,26,26,.1);
+}
+
+.previewPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.previewCard:hover .previewPhoto {
+  transform: scale(1.04);
+}
+
+.previewCaption {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(26, 26, 26, 0.5);
+  text-transform: uppercase;
+}
+
+.previewCaption strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Responsive: Tablets (≤ 900px) ── */
+@media (max-width: 900px) {
+  /* Hide sidebar — sections also remove margin-left at 900px */
+  .sidebar { display: none; }
+
+  .content {
+    margin-left: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .previewCard { display: none; }
+
+  .stamp {
+    width: 100px;
+    height: 100px;
+    top: var(--space-5);
+  }
+
+  .stampNum { font-size: 22px; }
+  .stampText { font-size: 8px; }
+}
+
+/* ── Responsive: Small phones (≤ 480px) ── */
+@media (max-width: 480px) {
+  .content {
+    padding: var(--space-5) var(--space-5);
+    min-height: calc(100svh - var(--nav-h));
+  }
+
+  .stamp {
+    width: 80px;
+    height: 80px;
+    top: var(--space-4);
+    right: var(--space-5);
+  }
+  .stampNum { font-size: 18px; }
+  .stampText { font-size: 7px; letter-spacing: 0.1em; }
+
+  .sub { font-size: 11.5px; }
+
+  /* Stack buttons vertically on very small screens */
+  .actions { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .btnSecondary { margin-left: 0; }
+
+  /* Hide reg marks on small phones */
+  .content .reg-mark { display: none; }
+}

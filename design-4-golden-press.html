@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IWS – The Golden Press</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#EDE8DE;--ink:#1A1A1A;--gold:#C8920A;--red:#B91C1C;
+  --paper:#F5F0E6;--gray:#888;
+}
+html,body{height:100%;background:var(--cream);color:var(--ink);font-family:'Space Mono',monospace;overflow:hidden}
+
+/* Paper texture */
+body::before{
+  content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;
+  opacity:.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--ink);height:56px;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-badge{
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:900;
+  color:var(--gold);letter-spacing:.05em;
+  border:2px solid var(--gold);
+  padding:3px 8px;line-height:1;
+}
+.logo-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.7);text-transform:uppercase}
+
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{
+  font-size:11px;letter-spacing:.15em;color:rgba(255,255,255,.45);
+  text-decoration:none;text-transform:uppercase;padding:0 20px;
+  border-right:1px solid rgba(255,255,255,.1);height:56px;display:flex;align-items:center;
+  transition:all .2s;
+}
+.nav-links a:hover{color:var(--gold);background:rgba(200,146,10,.08)}
+
+.nav-cta{
+  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;
+  color:var(--ink);background:var(--gold);padding:0 22px;height:56px;
+  display:flex;align-items:center;text-decoration:none;text-transform:uppercase;
+  transition:all .2s;
+}
+.nav-cta:hover{background:#E8A80C}
+
+/* LAYOUT */
+.hero{
+  height:100vh;display:flex;position:relative;overflow:hidden;
+  padding-top:56px;
+}
+
+/* Left thick border strip */
+.left-strip{
+  width:56px;background:var(--ink);flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  position:relative;
+}
+.strip-text{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;
+  color:rgba(255,255,255,.3);text-transform:uppercase;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  white-space:nowrap;
+}
+.strip-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);margin:20px 0}
+
+/* Main content area */
+.content-area{
+  flex:1;display:grid;grid-template-rows:1fr auto;
+  padding:40px 56px;position:relative;
+}
+
+/* Registration marks */
+.reg{position:absolute;width:20px;height:20px;opacity:.3}
+.reg::before,.reg::after{content:'';position:absolute;background:var(--ink)}
+.reg::before{width:1px;height:100%;left:50%;transform:translateX(-50%)}
+.reg::after{width:100%;height:1px;top:50%;transform:translateY(-50%)}
+.reg.tl{top:20px;left:20px}
+.reg.tr{top:20px;right:20px}
+.reg.bl{bottom:20px;left:20px}
+.reg.br{bottom:20px;right:20px}
+
+/* Stamp element */
+.stamp{
+  position:absolute;top:48px;right:56px;
+  width:130px;height:130px;border-radius:50%;
+  border:3px solid var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--red);transform:rotate(-14deg);opacity:.85;
+  animation:stampIn .4s cubic-bezier(.3,0,.2,1.4) .3s both;
+}
+.stamp::before{
+  content:'';position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px dashed var(--red);opacity:.5;
+}
+.stamp-text{font-family:'Syne',sans-serif;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;text-align:center;line-height:1.4}
+.stamp-num{font-family:'Syne',sans-serif;font-size:22px;font-weight:900;line-height:1}
+
+@keyframes stampIn{
+  from{opacity:0;transform:rotate(-14deg) scale(2.5)}
+  to{opacity:.85;transform:rotate(-14deg) scale(1)}
+}
+
+/* Main headline */
+.headline-area{position:relative}
+
+.overprint{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.4em;
+  color:var(--gold);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.overprint::before{content:'';width:28px;height:2px;background:var(--gold)}
+.overprint::after{content:'//';color:rgba(26,26,26,.3);margin-left:4px;font-size:14px}
+
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(60px,8vw,118px);
+  font-weight:900;line-height:.85;
+  letter-spacing:-.02em;text-transform:uppercase;
+  position:relative;
+}
+.h1-main{display:block;color:var(--ink)}
+.h1-offset{
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:2px var(--ink);
+  margin-left:24px;opacity:.15;
+  position:absolute;top:6px;left:24px;
+  pointer-events:none;
+}
+.h1-gold{display:block;color:var(--gold)}
+.h1-amp{font-size:.4em;vertical-align:middle;color:rgba(26,26,26,.25);font-weight:400}
+
+.sub{
+  margin-top:24px;font-size:12px;line-height:1.8;color:rgba(26,26,26,.55);
+  max-width:420px;
+  border-left:3px solid var(--gold);padding-left:16px;
+}
+
+/* Actions */
+.actions{display:flex;align-items:center;gap:0;margin-top:36px}
+.btn-main{
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:800;letter-spacing:.1em;
+  color:var(--paper);background:var(--ink);text-decoration:none;text-transform:uppercase;
+  padding:14px 32px;
+  box-shadow:4px 4px 0 var(--gold);
+  transition:all .15s;
+  border:2px solid var(--ink);
+}
+.btn-main:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--gold)}
+.btn-sec{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;
+  color:var(--ink);text-decoration:none;text-transform:uppercase;
+  padding:14px 24px;border:2px solid var(--ink);margin-left:-2px;
+  transition:all .15s;
+}
+.btn-sec:hover{background:var(--ink);color:var(--paper)}
+
+/* Bottom info bar */
+.info-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:2px solid var(--ink);padding-top:20px;
+}
+.info-item{font-size:10px;letter-spacing:.18em;color:rgba(26,26,26,.45);text-transform:uppercase}
+.info-item strong{color:var(--ink);display:block;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+
+/* Right side decorative area */
+.deco-area{
+  position:absolute;right:80px;top:50%;transform:translateY(-40%);
+  width:260px;
+  border:2px solid var(--ink);padding:24px;
+  background:var(--paper);
+  box-shadow:6px 6px 0 var(--ink);
+  animation:slideIn .5s .2s ease both;
+}
+.deco-area::before{
+  content:'PREVIEW';
+  position:absolute;top:-12px;left:16px;
+  font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.25em;
+  color:var(--cream);background:var(--ink);padding:2px 8px;
+}
+.deco-img{
+  width:100%;height:150px;background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.deco-img-text{font-family:'Syne',sans-serif;font-size:40px;font-weight:900;color:rgba(255,255,255,.08);letter-spacing:.1em}
+.deco-caption{font-size:10px;letter-spacing:.2em;color:rgba(26,26,26,.5);text-transform:uppercase}
+.deco-caption strong{color:var(--gold);font-weight:700}
+
+@keyframes slideIn{from{opacity:0;transform:translateY(-40%) translateX(20px)}to{opacity:1;transform:translateY(-40%) translateX(0)}}
+
+.label{position:fixed;top:50%;right:20px;transform:translateY(-50%) rotate(90deg);font-size:9px;letter-spacing:.35em;color:rgba(200,146,10,.4);text-transform:uppercase;pointer-events:none;font-family:'Space Mono',monospace}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <div class="logo-badge">IWS</div>
+    <div class="logo-name">It's a Wrap &amp; Printing</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Wraps</a></li>
+    <li><a href="#">Printing</a></li>
+    <li><a href="#">Gallery</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Get a Quote</a>
+</nav>
+<main class="hero">
+  <div class="left-strip">
+    <div class="strip-text">Miami · FL · 33177</div>
+    <div class="strip-dot"></div>
+    <div class="strip-text">IWS · Wraps · Print</div>
+  </div>
+  <div class="content-area">
+    <div class="reg tl"></div>
+    <div class="reg tr"></div>
+    <div class="reg bl"></div>
+    <div class="reg br"></div>
+
+    <div class="stamp">
+      <div class="stamp-num">5.0</div>
+      <div class="stamp-text">FIVE STAR<br>MIAMI</div>
+    </div>
+
+    <div class="headline-area">
+      <div class="overprint">It's a Wrap Solution</div>
+      <h1>
+        <span class="h1-main">IT'S</span>
+        <span class="h1-gold">A WRAP</span>
+        <span class="h1-main" style="font-size:.55em;color:rgba(26,26,26,.6)">&amp; PRINTING</span>
+      </h1>
+      <p class="sub">Premium vehicle wraps &amp; custom printing in Miami.<br>We make your vehicle impossible to ignore.</p>
+      <div class="actions">
+        <a href="#" class="btn-main">Request Quote</a>
+        <a href="#" class="btn-sec">See Gallery →</a>
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <div class="info-item"><strong>Miami, FL 33177</strong>16225 SW 117th Ave Unit 22D</div>
+      <div class="info-item"><strong>(305) 879-2214</strong>info@itsawrapandprinting.com</div>
+      <div class="info-item"><strong>Mon – Fri</strong>9:00 AM – 4:00 PM</div>
+      <div class="info-item"><strong>★ 5.0 / 5.0</strong>17 Google Reviews</div>
+    </div>
+
+    <div class="deco-area">
+      <div class="deco-img"><div class="deco-img-text">IWS</div></div>
+      <div class="deco-caption">Premium wraps · <strong>Est. Miami</strong></div>
+    </div>
+  </div>
+</main>
+<div class="label">Option 04 · Golden Press</div>
+</body>
+</html>

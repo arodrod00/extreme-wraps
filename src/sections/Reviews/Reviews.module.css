@@ -1,0 +1,294 @@
+.section {
+  background: var(--ink);
+  margin-left: var(--sidebar-w);
+  padding: var(--space-9) var(--content-pad) var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+.header,
+.grid,
+.badge {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.ratingBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.ratingNum {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ratingMeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.ratingLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+}
+
+.headerCenter {
+  text-align: center;
+}
+
+.sectionTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.tagLine {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 64px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.gold { color: var(--gold); }
+
+.allReviewsCta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.6;
+  border: 1px solid rgba(255,255,255,.12);
+  padding: var(--space-4) var(--space-5);
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.allReviewsCta span { color: var(--gold); }
+
+.allReviewsCta:hover {
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+/* ── Card ── */
+.card {
+  border: 1px solid rgba(255,255,255,.1);
+  margin: -0.5px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: rgba(255,255,255,.02);
+  transition: background var(--transition);
+}
+
+.card:hover {
+  background: rgba(200, 146, 10, 0.05);
+  border-color: rgba(200, 146, 10, 0.3);
+}
+
+/* ── Card Header ── */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clippingMark {
+  font-size: 18px;
+  color: rgba(255,255,255,.15);
+  line-height: 1;
+}
+
+.reviewTag {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,146,10,.3);
+  padding: 3px 8px;
+}
+
+/* ── Quote ── */
+.quote {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.65);
+  flex: 1;
+  font-style: normal;
+}
+
+/* ── Card Footer ── */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.reviewerInitial {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reviewerName {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+
+.reviewerLocation {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,.3);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.reviewDate {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,.2);
+  text-transform: uppercase;
+}
+
+/* ── Badge ── */
+.badge {
+  margin-top: var(--space-8);
+  display: flex;
+  justify-content: center;
+}
+
+.badgeInner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.1);
+  padding: var(--space-3) var(--space-6);
+}
+
+.badgeStar {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+/* ── Responsive: Tablets (≤ 900px) ── */
+@media (max-width: 900px) {
+  .section { margin-left: 0; }
+  .header {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: var(--space-6);
+  }
+  .ratingBlock { grid-column: 1; grid-row: 1; }
+  .allReviewsCta { grid-column: 2; grid-row: 1; text-align: right; }
+  .headerCenter { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ── Responsive: Small phones (≤ 600px) ── */
+@media (max-width: 600px) {
+  .header {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  .ratingBlock { grid-column: 1; grid-row: 1; }
+  .headerCenter { grid-column: 1; grid-row: 2; }
+  .allReviewsCta { grid-column: 1; grid-row: 3; text-align: left; }
+
+  .ratingNum { font-size: 60px; }
+}
+
+/* ── Responsive: Small phones (≤ 480px) ── */
+@media (max-width: 480px) {
+  .section { padding: var(--space-7) var(--space-5) var(--space-6); }
+  .card { padding: var(--space-5); }
+  .badgeInner { font-size: 9px; letter-spacing: 0.15em; padding: var(--space-3) var(--space-4); }
+}

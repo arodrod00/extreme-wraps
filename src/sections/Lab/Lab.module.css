@@ -1,0 +1,304 @@
+/* ─── Lab Section — IWS Knowledge ─────────────────────────────────────────── */
+
+.section {
+  background: var(--ink);
+  margin-left: var(--sidebar-w);
+  padding: var(--space-9) var(--content-pad) var(--space-8);
+  border-top: 3px solid var(--gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.header,
+.grid,
+.bottomStrip {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Section Header ── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.headerLeft { flex-shrink: 0; }
+
+.sectionTag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+
+.tagLine {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.tagSlash {
+  color: rgba(200,146,10,.35);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.5vw, 76px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.gold { color: var(--gold); }
+
+.headerDesc {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.4);
+  max-width: 380px;
+  text-align: right;
+}
+
+/* ── Three-column spec grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+/* ── Card ── */
+.card {
+  border: 1px solid rgba(255,255,255,.12);
+  margin: -0.5px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,.025);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  background: rgba(200,146,10,.04);
+  border-color: rgba(200,146,10,.3);
+}
+
+/* ── Card top bar ── */
+.cardTop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  background: rgba(0,0,0,.2);
+}
+
+.cardNum {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--gold);
+  border: 1.5px solid rgba(200,146,10,.5);
+  padding: 2px 7px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.cardTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  background: rgba(200,146,10,.12);
+  padding: 3px 8px;
+  flex-shrink: 0;
+}
+
+.cardService {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,.25);
+  text-transform: uppercase;
+  margin-left: auto;
+}
+
+/* ── Card body ── */
+.cardBody {
+  flex: 1;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.cardDesc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.45);
+}
+
+/* ── Benefits list ── */
+.benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: var(--space-2);
+}
+
+.benefitItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: rgba(255,255,255,.65);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.benefitItem:last-child { border-bottom: none; }
+
+.check {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  line-height: 1.6;
+}
+
+/* ── Stat footer ── */
+.cardStat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid rgba(200,146,10,.2);
+  background: rgba(200,146,10,.05);
+}
+
+.statNum {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.statMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statUnit {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.statNote {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,.25);
+  text-transform: uppercase;
+}
+
+/* ── Bottom strip ── */
+.bottomStrip {
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.stripText {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.4);
+  max-width: 480px;
+}
+
+.stripCta {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--gold);
+  padding: 13px 28px;
+  border: 2px solid var(--gold);
+  box-shadow: 3px 3px 0 rgba(255,255,255,.15);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stripCta:hover {
+  background: var(--gold-light);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(255,255,255,.15);
+}
+
+/* ── Responsive: Tablets (≤ 900px) ── */
+@media (max-width: 900px) {
+  .section { margin-left: 0; }
+  .header { flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+  .headerDesc { text-align: left; max-width: 100%; }
+  .grid { grid-template-columns: 1fr; }
+  .bottomStrip { flex-direction: column; align-items: flex-start; }
+  .stripCta { align-self: stretch; text-align: center; }
+}
+
+/* ── Responsive: Small phones (≤ 480px) ── */
+@media (max-width: 480px) {
+  .section { padding: var(--space-7) var(--space-5) var(--space-6); }
+  .cardBody { padding: var(--space-5) var(--space-4) var(--space-4); }
+  .cardStat { padding: var(--space-3) var(--space-4); }
+  .statNum { font-size: 28px; }
+  .benefitItem { font-size: 11px; }
+}
