@@ -72,7 +72,7 @@ const MODELS_BY_MAKE = {
   'Other':         [],
 }
 
-export default function Contact() {
+export default function Contact({ onOpenPolicy }) {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', service: '',
     year: '', make: '', model: '',
@@ -416,6 +416,14 @@ export default function Contact() {
         <span className={styles.footerCopy}>
           © {new Date().getFullYear()} It's a Wrap &amp; Printing · Miami, FL
         </span>
+        <div className={styles.footerLinks}>
+          <button className={styles.footerLink} onClick={() => onOpenPolicy('privacy')}>
+            Privacy Policy
+          </button>
+          <button className={styles.footerLink} onClick={() => onOpenPolicy('terms')}>
+            Terms &amp; Conditions
+          </button>
+        </div>
         <span className={styles.footerTagline}>
           Crafted with precision · IWS
         </span>
