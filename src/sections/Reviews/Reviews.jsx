@@ -1,6 +1,9 @@
 import styles from './Reviews.module.css'
 import BgTools from '../../components/BgTools/BgTools'
+import { useLang } from '../../contexts/LangContext'
+import { t } from '../../i18n/translations'
 
+// Reviews stay in original language (real client quotes)
 const REVIEWS = [
   {
     id: 1,
@@ -32,36 +35,34 @@ const REVIEWS = [
 ]
 
 function Stars({ count }) {
-  return (
-    <span className={styles.stars} aria-label={`${count} stars`}>
-      {'★'.repeat(count)}
-    </span>
-  )
+  return <span className={styles.stars} aria-label={`${count} stars`}>{'★'.repeat(count)}</span>
 }
 
 export default function Reviews() {
+  const { lang } = useLang()
+  const tx = t[lang].reviews
+
   return (
     <section id="reviews" className={styles.section}>
       <BgTools variant="dark" seed={2} />
 
-      {/* Header */}
       <div className={styles.header}>
         <div className={styles.ratingBlock}>
           <span className={styles.ratingNum}>5.0</span>
           <div className={styles.ratingMeta}>
             <Stars count={5} />
-            <span className={styles.ratingLabel}>17 Google Reviews</span>
+            <span className={styles.ratingLabel}>{tx.ratingLabel}</span>
           </div>
         </div>
 
         <div className={styles.headerCenter}>
           <span className={styles.sectionTag}>
             <span className={styles.tagLine} />
-            What Clients Say
+            {tx.tag}
           </span>
           <h2 className={styles.sectionTitle}>
-            The Proof is in<br />
-            the <span className={styles.gold}>Work.</span>
+            {tx.title[0]}<br />
+            {tx.title[1]} <span className={styles.gold}>{tx.titleGold}</span>
           </h2>
         </div>
 
@@ -71,36 +72,23 @@ export default function Reviews() {
           rel="noopener noreferrer"
           className={styles.allReviewsCta}
         >
-          Read All Reviews<br />
-          <span>on Google →</span>
+          {tx.ctaLine1}<br />
+          <span>{tx.ctaLine2}</span>
         </a>
       </div>
 
-      {/* Reviews grid */}
       <div className={styles.grid}>
-        {REVIEWS.map((review, i) => (
+        {REVIEWS.map((review) => (
           <article key={review.id} className={styles.card}>
-
-            {/* Clipping top */}
             <div className={styles.cardHeader}>
               <span className={styles.clippingMark}>✂</span>
               <span className={styles.reviewTag}>{review.tag}</span>
             </div>
-
-            {/* Quote */}
-            <blockquote className={styles.quote}>
-              {review.text}
-            </blockquote>
-
-            {/* Stars */}
+            <blockquote className={styles.quote}>{review.text}</blockquote>
             <Stars count={review.stars} />
-
-            {/* Footer */}
             <div className={styles.cardFooter}>
               <div className={styles.reviewer}>
-                <span className={styles.reviewerInitial}>
-                  {review.name.charAt(0)}
-                </span>
+                <span className={styles.reviewerInitial}>{review.name.charAt(0)}</span>
                 <div>
                   <strong className={styles.reviewerName}>{review.name}</strong>
                   <span className={styles.reviewerLocation}>{review.location}</span>
@@ -108,19 +96,16 @@ export default function Reviews() {
               </div>
               <span className={styles.reviewDate}>{review.date}</span>
             </div>
-
           </article>
         ))}
       </div>
 
-      {/* Bottom badge */}
       <div className={styles.badge}>
         <span className={styles.badgeInner}>
           <span className={styles.badgeStar}>★</span>
-          Rated 5.0 on Google · Miami's Top Wrap Shop
+          {tx.badgeText}
         </span>
       </div>
-
     </section>
   )
 }

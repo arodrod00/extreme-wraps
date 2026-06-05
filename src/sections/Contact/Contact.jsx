@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import styles from './Contact.module.css'
 import BgTools from '../../components/BgTools/BgTools'
+import { useLang } from '../../contexts/LangContext'
+import { t } from '../../i18n/translations'
 
-const WA_NUMBER    = '13058792214'
+const WA_NUMBER     = '13058792214'
 const CONTACT_EMAIL = 'info@itsawrapandprinting.com'
 
-const SERVICES = [
+const SERVICES_PLACEHOLDER = [
   'Vehicle Wrap — Full',
   'Vehicle Wrap — Partial',
   'Color Change',
@@ -73,6 +75,10 @@ const MODELS_BY_MAKE = {
 }
 
 export default function Contact({ onOpenPolicy }) {
+  const { lang } = useLang()
+  const tx = t[lang].contact
+  const SERVICES = t[lang].services_list
+
   const [form, setForm] = useState({
     name: '', email: '', phone: '', service: '',
     year: '', make: '', model: '',
@@ -117,7 +123,7 @@ export default function Contact({ onOpenPolicy }) {
   function buildMessage() {
     const vehicle = [form.year, form.make, form.model].filter(Boolean).join(' ')
     return [
-      `Hi! I'd like to request a quote from It's a Wrap & Printing.`,
+      tx.waMsg,
       ``,
       form.name    ? `Name: ${form.name}`       : '',
       form.phone   ? `Phone: ${form.phone}`     : '',
@@ -155,67 +161,51 @@ export default function Contact({ onOpenPolicy }) {
         <div className={styles.infoCol}>
           <span className={styles.sectionTag}>
             <span className={styles.tagLine} />
-            Get in Touch
+            {tx.tag}
           </span>
           <h2 className={styles.sectionTitle}>
-            Let's Wrap<br />
-            <span className={styles.gold}>Your Ride.</span>
+            {tx.title[0]}<br />
+            <span className={styles.gold}>{tx.title[1]}</span>
           </h2>
-          <p className={styles.sectionDesc}>
-            Ready to transform your vehicle? Drop us a message and we'll get back to you fast — usually same day.
-          </p>
+          <p className={styles.sectionDesc}>{tx.desc}</p>
 
-          {/* Contact details */}
           <ul className={styles.details}>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>📍</span>
               <div>
-                <strong>Location</strong>
+                <strong>{tx.details.location}</strong>
                 <span>16225 SW 117th Ave Unit 22D<br />Miami, FL 33177</span>
               </div>
             </li>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>📞</span>
               <div>
-                <strong>Phone & WhatsApp</strong>
+                <strong>{tx.details.phone}</strong>
                 <a href="tel:3058792214">(305) 879-2214</a>
               </div>
             </li>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>✉️</span>
               <div>
-                <strong>Email</strong>
-                <a href="mailto:info@itsawrapandprinting.com">
-                  info@itsawrapandprinting.com
-                </a>
+                <strong>{tx.details.email}</strong>
+                <a href="mailto:info@itsawrapandprinting.com">info@itsawrapandprinting.com</a>
               </div>
             </li>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>🕐</span>
               <div>
-                <strong>Hours</strong>
-                <span>Monday – Friday · 9:00 AM – 4:00 PM<br />Saturday &amp; Sunday — Closed</span>
+                <strong>{tx.details.hours}</strong>
+                <span>{tx.details.hoursVal.split('\n').map((l, i) => <span key={i}>{l}{i === 0 && <br />}</span>)}</span>
               </div>
             </li>
           </ul>
 
-          {/* Social */}
           <div className={styles.social}>
-            <a
-              href="https://instagram.com/itsawrapsolution"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-            >
-              Instagram @itsawrapsolution →
+            <a href="https://instagram.com/itsawrapsolution" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+              {tx.social.ig}
             </a>
-            <a
-              href="https://facebook.com/ItsaWrap"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-            >
-              Facebook ItsaWrap →
+            <a href="https://facebook.com/ItsaWrap" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+              {tx.social.fb}
             </a>
           </div>
         </div>
@@ -224,148 +214,88 @@ export default function Contact({ onOpenPolicy }) {
         <div className={styles.formCol}>
           <div className={styles.formCard}>
             <div className={styles.formHeader}>
-              <span className={styles.formTitle}>Request a Quote</span>
-              <span className={styles.formBadge}>Free · No Obligation</span>
+              <span className={styles.formTitle}>{tx.form.title}</span>
+              <span className={styles.formBadge}>{tx.form.badge}</span>
             </div>
 
             {sent ? (
               <div className={styles.successMsg}>
                 <span className={styles.successIcon}>✓</span>
-                <strong>Message sent!</strong>
-                <p>We'll get back to you shortly.</p>
+                <strong>{tx.success.title}</strong>
+                <p>{tx.success.sub}</p>
               </div>
             ) : (
               <form className={styles.form} onSubmit={e => e.preventDefault()}>
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label className={styles.label} htmlFor="name">Name</label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      placeholder="Your name"
-                      className={styles.input}
-                      value={form.name}
-                      onChange={handleChange}
-                    />
+                    <label className={styles.label} htmlFor="name">{tx.form.name}</label>
+                    <input id="name" name="name" type="text" required
+                      placeholder={tx.form.namePh} className={styles.input}
+                      value={form.name} onChange={handleChange} />
                   </div>
                   <div className={styles.field}>
-                    <label className={styles.label} htmlFor="phone">Phone</label>
-                    <input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      placeholder="(305) 000-0000"
-                      className={styles.input}
-                      value={form.phone}
-                      onChange={handleChange}
-                    />
+                    <label className={styles.label} htmlFor="phone">{tx.form.phone}</label>
+                    <input id="phone" name="phone" type="tel"
+                      placeholder={tx.form.phonePh} className={styles.input}
+                      value={form.phone} onChange={handleChange} />
                   </div>
                 </div>
 
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="email">Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="your@email.com"
-                    className={styles.input}
-                    value={form.email}
-                    onChange={handleChange}
-                  />
+                  <label className={styles.label} htmlFor="email">{tx.form.email}</label>
+                  <input id="email" name="email" type="email" required
+                    placeholder={tx.form.emailPh} className={styles.input}
+                    value={form.email} onChange={handleChange} />
                 </div>
 
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="service">Service</label>
-                  <select
-                    id="service"
-                    name="service"
-                    className={styles.select}
-                    value={form.service}
-                    onChange={handleChange}
-                  >
-                    <option value="">Select a service...</option>
-                    {SERVICES.map(s => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
+                  <label className={styles.label} htmlFor="service">{tx.form.service}</label>
+                  <select id="service" name="service" className={styles.select}
+                    value={form.service} onChange={handleChange}>
+                    <option value="">{tx.form.servicePh}</option>
+                    {SERVICES.map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </div>
 
-                {/* Vehicle info divider */}
                 <div className={styles.fieldDivider}>
-                  <span className={styles.dividerLabel}>Vehicle Info</span>
+                  <span className={styles.dividerLabel}>{tx.form.vehicleInfo}</span>
                 </div>
 
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label className={styles.label} htmlFor="year">Year</label>
-                    <select
-                      id="year"
-                      name="year"
-                      className={styles.select}
-                      value={form.year}
-                      onChange={handleChange}
-                    >
-                      <option value="">Year...</option>
-                      {YEARS.map(y => (
-                        <option key={y} value={y}>{y}</option>
-                      ))}
+                    <label className={styles.label} htmlFor="year">{tx.form.year}</label>
+                    <select id="year" name="year" className={styles.select}
+                      value={form.year} onChange={handleChange}>
+                      <option value="">{tx.form.yearPh}</option>
+                      {YEARS.map(y => <option key={y} value={y}>{y}</option>)}
                     </select>
                   </div>
                   <div className={styles.field}>
-                    <label className={styles.label} htmlFor="make">Make</label>
-                    <select
-                      id="make"
-                      name="make"
-                      className={styles.select}
-                      value={form.make}
-                      onChange={handleChange}
-                    >
-                      <option value="">Brand...</option>
-                      {MAKES.map(m => (
-                        <option key={m} value={m}>{m}</option>
-                      ))}
+                    <label className={styles.label} htmlFor="make">{tx.form.make}</label>
+                    <select id="make" name="make" className={styles.select}
+                      value={form.make} onChange={handleChange}>
+                      <option value="">{tx.form.makePh}</option>
+                      {MAKES.map(m => <option key={m} value={m}>{m}</option>)}
                     </select>
                   </div>
                 </div>
 
                 <div className={styles.field} ref={modelRef}>
                   <label className={styles.label} htmlFor="model">
-                    Model
-                    {form.make && (
-                      <span className={styles.modelHint}>· {form.make}</span>
-                    )}
+                    {tx.form.model}
+                    {form.make && <span className={styles.modelHint}>· {form.make}</span>}
                   </label>
                   <div className={styles.autocompleteWrap}>
-                    <input
-                      id="model"
-                      name="model"
-                      type="text"
-                      autoComplete="off"
-                      placeholder={
-                        form.make
-                          ? `Type to search ${form.make} models...`
-                          : 'Select a make first...'
-                      }
-                      className={styles.input}
-                      value={form.model}
-                      disabled={!form.make}
-                      onChange={handleChange}
-                      onFocus={() => form.make && setShowSuggestions(true)}
-                    />
+                    <input id="model" name="model" type="text" autoComplete="off"
+                      placeholder={tx.form.modelPh(form.make)}
+                      className={styles.input} value={form.model}
+                      disabled={!form.make} onChange={handleChange}
+                      onFocus={() => form.make && setShowSuggestions(true)} />
                     {showSuggestions && suggestions.length > 0 && (
                       <ul className={styles.suggestionsList}>
                         {suggestions.map(model => (
-                          <li
-                            key={model}
-                            className={styles.suggestionItem}
-                            onMouseDown={() => selectSuggestion(model)}
-                          >
-                            {model}
-                          </li>
+                          <li key={model} className={styles.suggestionItem}
+                            onMouseDown={() => selectSuggestion(model)}>{model}</li>
                         ))}
                       </ul>
                     )}
@@ -373,12 +303,9 @@ export default function Contact({ onOpenPolicy }) {
                 </div>
 
                 <div className={styles.field}>
-                  <label className={styles.label} htmlFor="message">Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    placeholder="Tell us about your vehicle and what you have in mind..."
+                  <label className={styles.label} htmlFor="message">{tx.form.message}</label>
+                  <textarea id="message" name="message" rows={4}
+                    placeholder={tx.form.messagePh}
                     className={styles.textarea}
                     value={form.message}
                     onChange={handleChange}
@@ -394,14 +321,10 @@ export default function Contact({ onOpenPolicy }) {
                     <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                     </svg>
-                    WhatsApp
+                    {tx.form.btnWa}
                   </button>
-                  <button
-                    type="button"
-                    className={styles.btnEmail}
-                    onClick={handleEmail}
-                  >
-                    ✉ Email
+                  <button type="button" className={styles.btnEmail} onClick={handleEmail}>
+                    ✉ {tx.form.btnEmail}
                   </button>
                 </div>
               </form>
@@ -413,20 +336,16 @@ export default function Contact({ onOpenPolicy }) {
 
       {/* Footer bar */}
       <div className={styles.footerBar}>
-        <span className={styles.footerCopy}>
-          © {new Date().getFullYear()} It's a Wrap &amp; Printing · Miami, FL
-        </span>
+        <span className={styles.footerCopy}>{t[lang].footer.copy(new Date().getFullYear())}</span>
         <div className={styles.footerLinks}>
           <button className={styles.footerLink} onClick={() => onOpenPolicy('privacy')}>
-            Privacy Policy
+            {t[lang].footer.privacy}
           </button>
           <button className={styles.footerLink} onClick={() => onOpenPolicy('terms')}>
-            Terms &amp; Conditions
+            {t[lang].footer.terms}
           </button>
         </div>
-        <span className={styles.footerTagline}>
-          Crafted with precision · IWS
-        </span>
+        <span className={styles.footerTagline}>{t[lang].footer.tagline}</span>
       </div>
 
     </section>

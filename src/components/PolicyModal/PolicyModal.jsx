@@ -1,7 +1,11 @@
 import { useEffect } from 'react'
 import styles from './PolicyModal.module.css'
+import { useLang } from '../../contexts/LangContext'
+import { t } from '../../i18n/translations'
 
 export default function PolicyModal({ type, onClose }) {
+  const { lang } = useLang()
+  const tx = t[lang].policy
   // Lock scroll + close on Escape
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -19,9 +23,9 @@ export default function PolicyModal({ type, onClose }) {
 
         <div className={styles.header}>
           <div>
-            <span className={styles.tag}>IWS · Legal</span>
+            <span className={styles.tag}>{tx.tag}</span>
             <h2 className={styles.title}>
-              {type === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
+              {type === 'privacy' ? tx.privacyTitle : tx.termsTitle}
             </h2>
           </div>
           <button className={styles.closeBtn} onClick={onClose} aria-label="Close">✕</button>
@@ -33,7 +37,7 @@ export default function PolicyModal({ type, onClose }) {
 
         <div className={styles.footer}>
           <span>It's a Wrap &amp; Printing · Miami, FL · info@itsawrapandprinting.com</span>
-          <button className={styles.closeBtn2} onClick={onClose}>Close</button>
+          <button className={styles.closeBtn2} onClick={onClose}>{tx.close}</button>
         </div>
 
       </div>

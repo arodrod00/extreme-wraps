@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { LangProvider } from './contexts/LangContext'
 import Navbar          from './components/Navbar/Navbar'
 import WhatsAppButton  from './components/WhatsAppButton/WhatsAppButton'
 import PolicyModal     from './components/PolicyModal/PolicyModal'
@@ -13,7 +14,7 @@ export default function App() {
   const [policy, setPolicy] = useState(null) // 'privacy' | 'terms' | null
 
   return (
-    <>
+    <LangProvider>
       <Navbar />
       <main>
         <Hero />
@@ -25,6 +26,6 @@ export default function App() {
       </main>
       <WhatsAppButton />
       {policy && <PolicyModal type={policy} onClose={() => setPolicy(null)} />}
-    </>
+    </LangProvider>
   )
 }

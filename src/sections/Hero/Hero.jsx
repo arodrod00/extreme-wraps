@@ -1,59 +1,58 @@
 import styles from './Hero.module.css'
 import BgTools from '../../components/BgTools/BgTools'
+import { useLang } from '../../contexts/LangContext'
+import { t } from '../../i18n/translations'
 
 export default function Hero() {
+  const { lang } = useLang()
+  const tx = t[lang].hero
+
   return (
     <section className={styles.hero}>
       <BgTools variant="light" seed={0} />
 
-      {/* Left sidebar strip */}
       <aside className={styles.sidebar} aria-hidden="true">
         <span className={styles.sidebarText}>Miami · FL · 33177</span>
         <span className={styles.sidebarDot} />
         <span className={styles.sidebarText}>IWS · Wraps · Print</span>
       </aside>
 
-      {/* Main content */}
       <div className={styles.content}>
-
-        {/* Registration marks */}
         <span className="reg-mark reg-mark--tl" aria-hidden="true" />
         <span className="reg-mark reg-mark--tr" aria-hidden="true" />
         <span className="reg-mark reg-mark--bl" aria-hidden="true" />
         <span className="reg-mark reg-mark--br" aria-hidden="true" />
 
-        {/* Stamp */}
         <div className={styles.stamp} aria-label="5 star rated in Miami">
           <span className={styles.stampNum}>5.0</span>
-          <span className={styles.stampText}>FIVE STAR<br />MIAMI</span>
+          <span className={styles.stampText}>{tx.stampText}</span>
         </div>
 
-        {/* Headline area */}
         <div className={styles.headline}>
           <p className={styles.overprint}>
             <span className={styles.overprintLine} />
-            It's a Wrap Solution
+            {tx.overprint}
             <span className={styles.overprintSlash}>//</span>
           </p>
 
           <h1 className={styles.title}>
-            <span>IT'S</span>
-            <span className={styles.titleGold}>A WRAP</span>
-            <span className={styles.titleSub}>&amp; PRINTING</span>
+            <span>{tx.titleLine1}</span>
+            <span className={styles.titleGold}>{tx.titleLine2}</span>
+            <span className={styles.titleSub}>{tx.titleLine3}</span>
           </h1>
 
           <p className={styles.sub}>
-            Premium vehicle wraps &amp; custom printing in Miami.<br />
-            We make your vehicle impossible to ignore.
+            {tx.sub.split('\n').map((line, i) => (
+              <span key={i}>{line}{i === 0 && <br />}</span>
+            ))}
           </p>
 
           <div className={styles.actions}>
-            <a href="#contact" className={styles.btnPrimary}>Request Quote</a>
-            <a href="#gallery" className={styles.btnSecondary}>See Gallery →</a>
+            <a href="#contact" className={styles.btnPrimary}>{tx.btnPrimary}</a>
+            <a href="#gallery" className={styles.btnSecondary}>{tx.btnSecondary}</a>
           </div>
         </div>
 
-        {/* Preview card */}
         <div className={styles.previewCard} aria-hidden="true">
           <span className={styles.previewLabel}>3M CERTIFIED</span>
           <div className={styles.previewImg}>
@@ -64,11 +63,10 @@ export default function Hero() {
             />
           </div>
           <p className={styles.previewCaption}>
-            100+ Colors &amp; Finishes · <strong>In Stock</strong>
+            {tx.previewCaption} <strong>{tx.previewCaptionStrong}</strong>
           </p>
         </div>
       </div>
-
     </section>
   )
 }

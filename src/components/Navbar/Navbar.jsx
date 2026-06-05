@@ -1,17 +1,13 @@
 import { useState, useEffect } from 'react'
 import styles from './Navbar.module.css'
-
-const NAV_LINKS = [
-  { label: 'Wraps',    href: '#wraps'    },
-  { label: 'Lab',      href: '#lab'      },
-  { label: 'Reviews',  href: '#reviews'  },
-  { label: 'About',    href: '#about'    },
-]
+import { useLang } from '../../contexts/LangContext'
+import { t } from '../../i18n/translations'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { lang, toggleLang } = useLang()
+  const tx = t[lang].navbar
 
-  // Lock body scroll when menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
@@ -30,18 +26,23 @@ export default function Navbar() {
       {/* Desktop Links */}
       <nav aria-label="Main navigation" className={styles.desktopNav}>
         <ul className={styles.links}>
-          {NAV_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <a href={href} className={styles.link}>{label}</a>
+          {tx.links.map((label, i) => (
+            <li key={tx.hrefs[i]}>
+              <a href={tx.hrefs[i]} className={styles.link}>{label}</a>
             </li>
           ))}
         </ul>
       </nav>
 
-      {/* Desktop CTA */}
-      <a href="#contact" className={styles.cta}>Get a Quote</a>
+      {/* Language toggle + Desktop CTA */}
+      <div className={styles.actions}>
+        <button className={styles.langBtn} onClick={toggleLang} aria-label="Toggle language">
+          {lang === 'en' ? 'ES' : 'EN'}
+        </button>
+        <a href="#contact" className={styles.cta}>{tx.cta}</a>
+      </div>
 
-      {/* Hamburger button — mobile only */}
+      {/* Hamburger button */}
       <button
         className={`${styles.hamburger} ${menuOpen ? styles.hamburgerOpen : ''}`}
         aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -53,29 +54,27 @@ export default function Navbar() {
         <span className={styles.bar} />
       </button>
 
-      {/* Mobile menu drawer */}
+      {/* Mobile menu */}
       <div
         className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}
         aria-hidden={!menuOpen}
       >
         <ul className={styles.mobileLinks}>
-          {NAV_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <a href={href} className={styles.mobileLink} onClick={close}>
-                {label}
-              </a>
+          {tx.links.map((label, i) => (
+            <li key={tx.hrefs[i]}>
+              <a href={tx.hrefs[i]} className={styles.mobileLink} onClick={close}>{label}</a>
             </li>
           ))}
         </ul>
-        <a href="#contact" className={styles.mobileCta} onClick={close}>
-          Get a Quote →
-        </a>
+        <div className={styles.mobileBottom}>
+          <a href="#contact" className={styles.mobileCta} onClick={close}>{tx.cta} →</a>
+          <button className={styles.mobileLang} onClick={toggleLang}>
+            {lang === 'en' ? '🇪🇸 Español' : '🇺🇸 English'}
+          </button>
+        </div>
       </div>
 
-      {/* Backdrop */}
-      {menuOpen && (
-        <div className={styles.backdrop} onClick={close} aria-hidden="true" />
-      )}
+      {menuOpen && <div className={styles.backdrop} onClick={close} aria-hidden="true" />}
     </header>
   )
 }
