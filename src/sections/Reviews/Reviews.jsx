@@ -3,33 +3,33 @@ import BgTools from '../../components/BgTools/BgTools'
 import { useLang } from '../../contexts/LangContext'
 import { t } from '../../i18n/translations'
 
-// Reviews stay in original language (real client quotes)
+// Reviews stay in original language (real client quotes from Google)
 const REVIEWS = [
   {
     id: 1,
-    name: 'Reinaldo Barreda',
+    name: 'Dan Gazitua',
     location: 'Miami, FL',
     stars: 5,
-    date: '4 months ago',
-    text: '"Me gustaría expresar mi más sincero agradecimiento por el excelente servicio y la calidad de impresión que me hicieron con colores muy vibrantes. La atención al cliente fue excepcional — me explicaron todo el proceso."',
+    date: '9 months ago',
+    text: '"Awesome job on my Mustang! Great service, quality work and great price. The stripes on my car were 6 years old and flaking off something nasty. Looks as good as new now. This is the place to go."',
     tag: 'Quality & Service',
   },
   {
     id: 2,
-    name: 'Info Sales',
+    name: 'Mister Gumbi',
     location: 'Miami, FL',
     stars: 5,
-    date: '4 months ago',
-    text: '"I have had the pleasure of working with Hansy and Suzy from It\'s A Wrap for several years, and I am consistently impressed by their commitment to quality and professional integrity."',
-    tag: 'Long-Term Client',
+    date: '2 years ago',
+    text: '"I highly recommend Xtreme Wraps for any of your wrap needs. Not only did they come thru with a flawless wrap job for my windshield frame, but they stuck to their word on pricing even though the removal of my 19 year old wrap was included."',
+    tag: 'Trusted & Honest',
   },
   {
     id: 3,
-    name: 'Betty Miranda',
-    location: 'Miami, FL · Local Guide',
+    name: 'George Sanchez',
+    location: 'Miami, FL · Local Guide · 69 reviews',
     stars: 5,
-    date: '4 months ago',
-    text: '"It\'s a Wrap and Printing es la mejor compañía de este tipo en Miami — seriedad, calidad y eficiencia EXTREMA en el trabajo. SÚPER RECOMENDADO."',
+    date: '2 years ago',
+    text: '"Xtreme Wraps is the only place to go for Vinyl 3M wraps for your car! Marcos is a legend at providing the best customer service and vinyl wrapping. I got a beautiful gloss black with metal flakes roof wrap and side mirror wrap."',
     tag: 'Best in Miami',
   },
 ]
@@ -67,7 +67,7 @@ export default function Reviews() {
         </div>
 
         <a
-          href="https://maps.app.goo.gl/itsawrap"
+          href="https://www.google.com/maps/search/?api=1&query=Xtreme+Wraps+12472+SW+128th+St+Miami+FL+33186"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.allReviewsCta}

@@ -4,8 +4,8 @@ import BgTools from '../../components/BgTools/BgTools'
 import { useLang } from '../../contexts/LangContext'
 import { t } from '../../i18n/translations'
 
-const WA_NUMBER     = '13058792214'
-const CONTACT_EMAIL = 'info@itsawrapandprinting.com'
+const WA_NUMBER     = '17863405186'
+const CONTACT_EMAIL = 'info@xtremewraps.com'
 
 const SERVICES_PLACEHOLDER = [
   'Vehicle Wrap — Full',
@@ -174,21 +174,21 @@ export default function Contact({ onOpenPolicy }) {
               <span className={styles.detailIcon}>📍</span>
               <div>
                 <strong>{tx.details.location}</strong>
-                <span>16225 SW 117th Ave Unit 22D<br />Miami, FL 33177</span>
+                <span>12472 SW 128th St<br />Miami, FL 33186</span>
               </div>
             </li>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>📞</span>
               <div>
                 <strong>{tx.details.phone}</strong>
-                <a href="tel:3058792214">(305) 879-2214</a>
+                <a href="tel:7863405186">(786) 340-5186</a>
               </div>
             </li>
             <li className={styles.detailItem}>
               <span className={styles.detailIcon}>✉️</span>
               <div>
                 <strong>{tx.details.email}</strong>
-                <a href="mailto:info@itsawrapandprinting.com">info@itsawrapandprinting.com</a>
+                <a href="mailto:info@xtremewraps.com">info@xtremewraps.com</a>
               </div>
             </li>
             <li className={styles.detailItem}>
@@ -201,10 +201,10 @@ export default function Contact({ onOpenPolicy }) {
           </ul>
 
           <div className={styles.social}>
-            <a href="https://instagram.com/itsawrapsolution" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <a href="https://instagram.com/xtreme.wraps" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
               {tx.social.ig}
             </a>
-            <a href="https://facebook.com/ItsaWrap" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
+            <a href="https://facebook.com/xtreme.wraps247" target="_blank" rel="noopener noreferrer" className={styles.socialLink}>
               {tx.social.fb}
             </a>
           </div>

@@ -11,7 +11,7 @@ export default function About() {
       <div className={styles.inner}>
         <div className={styles.visualCol}>
           <div className={styles.logoBlock}>
-            <span className={styles.logoBig}>IWS</span>
+            <span className={styles.logoBig}>XW</span>
             <span className={styles.logoSub}>
               {tx.logoSub.split('\n').map((l, i) => <span key={i}>{l}{i === 0 && <br />}</span>)}
             </span>
@@ -19,7 +19,7 @@ export default function About() {
           <div className={styles.stampBlock}>
             <span className={styles.stampLine}>EST.</span>
             <span className={styles.stampYear}>{tx.stampYear}</span>
-            <span className={styles.stampLine}>FL · 33177</span>
+            <span className={styles.stampLine}>FL · 33186</span>
           </div>
         </div>
 

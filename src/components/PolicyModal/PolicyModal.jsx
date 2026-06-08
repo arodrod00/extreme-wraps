@@ -36,7 +36,7 @@ export default function PolicyModal({ type, onClose }) {
         </div>
 
         <div className={styles.footer}>
-          <span>It's a Wrap &amp; Printing · Miami, FL · info@itsawrapandprinting.com</span>
+          <span>Xtreme Wraps · Miami, FL · info@xtremewraps.com</span>
           <button className={styles.closeBtn2} onClick={onClose}>{tx.close}</button>
         </div>
 
@@ -78,7 +78,7 @@ function PrivacyPolicy() {
       </ul>
 
       <h3>4. Data Retention</h3>
-      <p>We retain your contact information only as long as necessary to fulfill your quote request and any resulting service relationship. You may request deletion of your data at any time by contacting us at <strong>info@itsawrapandprinting.com</strong>.</p>
+      <p>We retain your contact information only as long as necessary to fulfill your quote request and any resulting service relationship. You may request deletion of your data at any time by contacting us at <strong>info@xtremewraps.com</strong>.</p>
 
       <h3>5. Cookies & Analytics</h3>
       <p>Our website may use Google Analytics to collect anonymized data about website traffic. This data cannot be used to personally identify you. You can opt out of Google Analytics tracking by installing the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>.</p>
@@ -93,13 +93,13 @@ function PrivacyPolicy() {
         <li>Request correction or deletion of your data</li>
         <li>Opt out of any future communications from us</li>
       </ul>
-      <p>To exercise any of these rights, contact us at <strong>info@itsawrapandprinting.com</strong> or call <strong>(305) 879-2214</strong>.</p>
+      <p>To exercise any of these rights, contact us at <strong>info@xtremewraps.com</strong> or call <strong>(786) 340-5186</strong>.</p>
 
       <h3>8. Changes to This Policy</h3>
       <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the "Last updated" date at the top of this page.</p>
 
       <h3>9. Contact</h3>
-      <p>It's a Wrap &amp; Printing<br />16225 SW 117th Ave, Unit 22D<br />Miami, FL 33177<br />info@itsawrapandprinting.com<br />(305) 879-2214</p>
+      <p>Xtreme Wraps<br />12472 SW 128th St<br />Miami, FL 33186<br />info@xtremewraps.com<br />(786) 340-5186</p>
     </>
   )
 }
@@ -110,7 +110,7 @@ function TermsConditions() {
       <p className="meta">Last updated: June 2026</p>
 
       <h3>1. Acceptance of Terms</h3>
-      <p>By accessing and using the website of It's a Wrap &amp; Printing ("we," "us," or "our"), you agree to be bound by these Terms and Conditions. If you do not agree, please do not use this website.</p>
+      <p>By accessing and using the website of Xtreme Wraps ("we," "us," or "our"), you agree to be bound by these Terms and Conditions. If you do not agree, please do not use this website.</p>
 
       <h3>2. Use of the Website</h3>
       <p>This website is provided for informational purposes and to facilitate quote requests for vehicle wrap and printing services. You agree to use it only for lawful purposes and in a manner that does not infringe the rights of others.</p>
@@ -125,13 +125,13 @@ function TermsConditions() {
       <p>Prices are subject to change without notice.</p>
 
       <h3>4. Services</h3>
-      <p>It's a Wrap &amp; Printing offers vehicle wraps, paint protection film (PPF), window tint, custom printing, fleet graphics, and related design services. All services are performed at our Miami facility unless otherwise agreed in writing.</p>
+      <p>Xtreme Wraps offers vehicle wraps, paint protection film (PPF), window tint, custom printing, fleet graphics, and related design services. All services are performed at our Miami facility unless otherwise agreed in writing.</p>
 
       <h3>5. Intellectual Property</h3>
-      <p>All content on this website — including text, graphics, logos, and design — is the property of It's a Wrap &amp; Printing and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+      <p>All content on this website — including text, graphics, logos, and design — is the property of Xtreme Wraps and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
 
       <h3>6. Limitation of Liability</h3>
-      <p>To the maximum extent permitted by Florida law, It's a Wrap &amp; Printing shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website or reliance on its content. Our total liability for any claim shall not exceed the amount paid for the specific service in question.</p>
+      <p>To the maximum extent permitted by Florida law, Xtreme Wraps shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website or reliance on its content. Our total liability for any claim shall not exceed the amount paid for the specific service in question.</p>
 
       <h3>7. Third-Party Links</h3>
       <p>This website may contain links to third-party websites (e.g., Google Maps, Instagram, WhatsApp). We are not responsible for the content or privacy practices of those sites.</p>
@@ -143,7 +143,7 @@ function TermsConditions() {
       <p>We reserve the right to modify these Terms at any time. Continued use of the website after changes are posted constitutes your acceptance of the revised Terms.</p>
 
       <h3>10. Contact</h3>
-      <p>It's a Wrap &amp; Printing<br />16225 SW 117th Ave, Unit 22D<br />Miami, FL 33177<br />info@itsawrapandprinting.com<br />(305) 879-2214</p>
+      <p>Xtreme Wraps<br />12472 SW 128th St<br />Miami, FL 33186<br />info@xtremewraps.com<br />(786) 340-5186</p>
     </>
   )
 }

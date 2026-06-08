@@ -19,8 +19,8 @@ export default function Navbar() {
     <header className={styles.nav}>
       {/* Logo */}
       <a href="#" className={styles.logo} onClick={close}>
-        <span className={styles.logoBadge}>IWS</span>
-        <span className={styles.logoName}>It's a Wrap &amp; Printing</span>
+        <span className={styles.logoBadge}>XW</span>
+        <span className={styles.logoName}>Xtreme Wraps</span>
       </a>
 
       {/* Desktop Links */}

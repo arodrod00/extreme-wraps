@@ -1,7 +1,7 @@
 import styles from './WhatsAppButton.module.css'
 
-const WA_NUMBER = '13058792214'
-const WA_MESSAGE = encodeURIComponent('Hi! I found you on your website and I\'d like to get a quote for a wrap.')
+const WA_NUMBER = '17863405186'
+const WA_MESSAGE = encodeURIComponent('Hi! I found you on your website and I\'d like to get a quote from Xtreme Wraps.')
 
 export default function WhatsAppButton() {
   return (

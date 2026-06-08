@@ -12,9 +12,9 @@ export default function Hero() {
       <BgTools variant="light" seed={0} />
 
       <aside className={styles.sidebar} aria-hidden="true">
-        <span className={styles.sidebarText}>Miami · FL · 33177</span>
+        <span className={styles.sidebarText}>Miami · FL · 33186</span>
         <span className={styles.sidebarDot} />
-        <span className={styles.sidebarText}>IWS · Wraps · Print</span>
+        <span className={styles.sidebarText}>XW · Wraps · PPF · Tint</span>
       </aside>
 
       <div className={styles.content}>
